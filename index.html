@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bio-Seite</title>
+  <link rel="stylesheet" type="text/css" href="styles.css"> 
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="icon" type="image/x-icon" href="./assets/favico/temp_image_9C5F8AEF-3D6C-4059-84C6-B30681948AFB.ico">
+  <script src="assets/js/snowflakes.js" defer></script>
+</head>
+<body>
+  <div class="windows-background"></div>
+  <div class="cursor-dot minimal"></div>
+
+  <div id="overlay">
+    <div id="enter-text">> Click to initialize system_</div>
+  </div>
+
+  <div id="audio-background">
+    <audio id="myAudio" loop>
+      <source src="assets/music/default.mp3" type="audio/mpeg">
+    </audio>
+    <button id="playButton" class="play-button">
+      <i class="fas fa-pause"></i>
+    </button>
+  </div>
+
+  <div class="container">
+    <div class="profile-card">
+      <div class="terminal-header">
+        <div class="terminal-buttons">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="terminal-title">user@bio:~</div>
+      </div>
+      <div class="profile-content">
+        <div class="profile-header">
+          <img src="./assets/pfp/default.jpg" alt="Profilbild" class="profile-image">
+          <div class="typing-text">
+            <span class="prompt">$</span>
+            <span class="username"></span>
+          </div>
+          <div class="typing-text">
+            <span class="prompt">$</span>
+            <span class="bio"></span>
+          </div>
+        </div>
+        
+        <div class="social-links">
+          <a href="https://discordlookup.com/user/1283155495129055252" target="_blank" class="social-link" data-command="start https://discordlookup.com/user/1283155495129055252">
+            <i class="fab fa-discord"></i>
+            <span class="link-text">&gt; start discord.lookup</span>
+          </a>
+          <a href="https://github.com/iamtherealcat" target="_blank" class="social-link" data-command="git clone https://github.com/iamtherealcat">
+            <i class="fab fa-github"></i>
+            <span class="link-text">&gt; git clone @iamtherealcat</span>
+          </a>
+          <a href="https://github.com/iamtherealcat/bio-website" target="_blank" class="social-link source-link" data-command="git clone https://github.com/iamtherealcat/bio-website">
+            <i class="fas fa-code"></i>
+            <span class="link-text">&gt; Sites Source</span>
+          </a>
+          <a href="http://77.90.24.81/oni//site%20hub/" target="_blank" class="social-link" data-command="start http://77.90.24.81/oni//site%20hub/">
+            <i class="fas fa-globe"></i>
+            <span class="link-text">&gt; Site Hub</span>
+          </a>
+        </div>
+        <div class="visitor-counter">
+          <i class="fas fa-eye counter-eye"></i>
+          <span id="counter" class="counter-number">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="console-header">
+        <div class="console-buttons">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="console-title">Command Prompt</div>
+      </div>
+      <div class="console-content">
+        <div class="console-output"></div>
+        <div class="console-input">
+          <span class="prompt">C:\Users\bio></span>
+          <span class="typing-text"></span>
+          <span class="cursor">_</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="credits">site made by iamtherealcat</div>
+
+  <div class="bio-content">
+    <h1>Oni</h1>
+    <p>Willkommen auf meiner Seite!</p>
+    <div class="visitor-counter">
+      <i class="fas fa-eye counter-eye"></i>
+      <span id="counter" class="counter-number">0</span>
+    </div>
+    <div class="links">
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const audio = document.getElementById('myAudio');
+      audio.volume = 0.05;
+      const playButton = document.getElementById('playButton');
+      const overlay = document.getElementById('overlay');
+      const cursorDot = document.querySelector(".cursor-dot");
+      const profileCard = document.querySelector(".profile-card");
+      const console = document.querySelector(".console");
+      const consoleOutput = document.querySelector(".console-output");
+      const typingText = document.querySelector(".typing-text");
+      const username = document.querySelector(".username");
+      const bio = document.querySelector(".bio");
+      
+      function typeText(element, text, speed = 50, callback) {
+        let i = 0;
+        element.textContent = '';
+        
+        function type() {
+          if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+            
+            if (i % 3 === 0) {
+              element.style.textShadow = '0 0 3px #00ff41';
+              setTimeout(() => {
+                element.style.textShadow = 'none';
+              }, 50);
+            }
+            
+            setTimeout(type, speed);
+          } else if (callback) {
+            callback();
+          }
+        }
+        
+        type();
+      }
+
+      let mouseX = 0, mouseY = 0;
+      
+      window.addEventListener("mousemove", function(e) {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+      });
+      
+      overlay.addEventListener('click', function() {
+        audio.volume = 0.05;
+        audio.play();
+        
+        createSimpleParticleEffect(overlay);
+        
+        overlay.style.display = 'none';
+        
+        const profileCard = document.querySelector('.profile-card');
+        profileCard.classList.add('visible');
+        
+        typeText(username, '!Cat', 100, () => {
+          setTimeout(() => {
+            typeText(bio, 'Some Experience in c++/c#/py/html most frontend, backend is decent', 100);
+          }, 500);
+        });
+      });
+      
+      function createSimpleParticleEffect(element) {
+        const rect = element.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        
+        for (let i = 0; i < 8; i++) {
+          const particle = document.createElement('div');
+          particle.style.position = 'fixed';
+          particle.style.left = centerX + 'px';
+          particle.style.top = centerY + 'px';
+          particle.style.width = '3px';
+          particle.style.height = '3px';
+          particle.style.background = '#00ff41';
+          particle.style.borderRadius = '50%';
+          particle.style.pointerEvents = 'none';
+          particle.style.zIndex = '9998';
+          particle.style.transition = 'all 0.6s ease-out';
+          
+          document.body.appendChild(particle);
+          
+          const angle = (Math.PI * 2 * i) / 8;
+          const distance = 60 + Math.random() * 30;
+          const x = centerX + Math.cos(angle) * distance;
+          const y = centerY + Math.sin(angle) * distance;
+          
+          setTimeout(() => {
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.opacity = '0';
+            particle.style.transform = 'scale(0)';
+          }, 10);
+          
+          setTimeout(() => {
+            if (document.body.contains(particle)) {
+              document.body.removeChild(particle);
+            }
+          }, 600);
+        }
+      }
+      
+      document.querySelectorAll('.social-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const command = this.getAttribute('data-command');
+          const url = this.getAttribute('href');
+          
+          profileCard.style.transform = 'translateX(-100%) scale(0.95)';
+          console.style.right = '20px';
+          console.style.transform = 'translateY(-50%) scale(1.05)';
+          
+          const consoleInput = document.querySelector('.console-input .typing-text');
+          const consoleOutput = document.querySelector('.console-output');
+          
+          consoleOutput.innerHTML = '';
+          consoleInput.textContent = '';
+          
+          let i = 0;
+          function typeCommand() {
+            if (i < command.length) {
+              consoleInput.textContent += command.charAt(i);
+              i++;
+              setTimeout(typeCommand, 50);
+            } else {
+              consoleOutput.innerHTML += `
+                <div class="command-line">
+                  <span class="prompt">C:\Users\bio></span>
+                  <span class="command">${command}</span>
+                </div>
+              `;
+              
+              setTimeout(() => {
+                let outputMessage = '';
+                if (command.includes('discord')) {
+                  outputMessage = `
+                    > Initializing Discord connection...
+                    > Fetching user data...
+                    > Connection established!
+                    > User profile loaded successfully
+                    > Opening Discord Lookup...
+                  `;
+                } else if (command.includes('git')) {
+                  outputMessage = `
+                    > Cloning repository...
+                    > Fetching commits...
+                    > Repository cloned successfully
+                    > Opening GitHub profile...
+                  `;
+                } else if (command.includes('site%20hub')) {
+                  outputMessage = `
+                    > Connecting to Site Hub...
+                    > Loading hub interface...
+                    > Establishing connection...
+                    > Site Hub loaded successfully
+                  `;
+                }
+                
+                consoleOutput.innerHTML += `
+                  <div class="command-output">
+                    ${outputMessage}
+                  </div>
+                `;
+                
+                setTimeout(() => {
+                  window.open(url, '_blank');
+                  
+                  setTimeout(() => {
+                    profileCard.style.transform = 'translateX(-50%) scale(1)';
+                    console.style.right = '-600px';
+                    console.style.transform = 'translateY(-50%) scale(1)';
+                    consoleOutput.innerHTML = '';
+                    consoleInput.textContent = '';
+                  }, 1000);
+                }, 1000);
+              }, 500);
+            }
+          }
+          
+          typeCommand();
+        });
+      });
+      
+      playButton.addEventListener('click', function() {
+        if (audio.paused) {
+          audio.play();
+          playButton.innerHTML = '<i class="fas fa-pause"></i>';
+          playButton.style.color = '#00ff41';
+        } else {
+          audio.pause();
+          playButton.innerHTML = '<i class="fas fa-play"></i>';
+          playButton.style.color = '#8b8b8b';
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if (e.shiftKey && (e.key === 'i' || e.key === 'I')) {
+          let wm = document.getElementById('hidden-watermark');
+          if (!wm) {
+            wm = document.createElement('div');
+            wm.id = 'hidden-watermark';
+            wm.textContent = 'made by iamtherealcat 🐾';
+            wm.style.cssText = `
+              display: block;
+              position: fixed;
+              bottom: 40px;
+              left: 50%;
+              transform: translateX(-50%);
+              background: rgba(0, 0, 0, 0.95);
+              color: #00ff41;
+              padding: 15px 30px;
+              border-radius: 10px;
+              font-family: 'Consolas',monospace;
+              font-size: 18px;
+              z-index: 99999;
+              box-shadow: 0 10px 30px rgba(0, 255, 65, 0.3);
+              border: 1px solid rgba(0, 255, 65, 0.3);
+              backdrop-filter: blur(10px);
+              transition: all 0.3s ease;
+            `;
+            document.body.appendChild(wm);
+          } else {
+            wm.style.display = 'block';
+          }
+          clearTimeout(wm._timeout);
+          wm._timeout = setTimeout(() => {
+            wm.style.opacity = '0';
+            wm.style.transform = 'translateX(-50%) translateY(20px)';
+            setTimeout(() => {
+              wm.style.display = 'none';
+              wm.style.opacity = '1';
+              wm.style.transform = 'translateX(-50%)';
+            }, 300);
+          }, 4000);
+        }
+      });
+
+      fetch('counter.php')
+        .then(response => response.json())
+        .then(data => {
+          const counterElement = document.getElementById('counter');
+          const finalCount = data.count;
+          let currentCount = 0;
+          
+          const animateCounter = () => {
+            if (currentCount < finalCount) {
+              currentCount++;
+              counterElement.textContent = currentCount;
+              setTimeout(animateCounter, 30);
+            }
+          };
+          
+          animateCounter();
+        })
+        .catch(error => {
+          console.error('Fehler beim Laden des Counters:', error);
+          document.getElementById('counter').textContent = '?';
+        });
+    });
+  </script>
+</body>
+</html>
